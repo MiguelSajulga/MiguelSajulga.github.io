@@ -1,4 +1,54 @@
-// Looping role phrase in hero
+// 1. Boot-Up Ball Drop & Expansion Intro
+const bootScreen = document.getElementById("bootScreen");
+
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    if (bootScreen) {
+      bootScreen.classList.add("done");
+    }
+    document.body.classList.remove("is-booting");
+  }, 1350);
+});
+
+// 2. Interactive Ambient Cursor Spotlight (Desktop)
+const cursorGlow = document.getElementById("cursorGlow");
+
+if (cursorGlow && window.matchMedia("(pointer: fine)").matches) {
+  window.addEventListener("mousemove", (e) => {
+    cursorGlow.style.left = `${e.clientX}px`;
+    cursorGlow.style.top = `${e.clientY}px`;
+  });
+}
+
+// 3. Top Exhibition Scroll Progress Bar
+const scrollProgress = document.getElementById("scrollProgress");
+
+window.addEventListener("scroll", () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollProgress && docHeight > 0) {
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    scrollProgress.style.width = `${pct}%`;
+  }
+});
+
+// 4. Scroll-Triggered Museum Reveal
+const revealEls = document.querySelectorAll(".reveal");
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+
+revealEls.forEach((el) => revealObserver.observe(el));
+
+// 5. Looping Role Phrase in Hero
 const roles = [
   "UI/UX Design",
   "Quality Assurance",
@@ -36,11 +86,12 @@ function loopRoles() {
   setTimeout(loopRoles, speed);
 }
 
-setTimeout(loopRoles, 1800);
+setTimeout(loopRoles, 2200);
 
-// 3-photo portrait loop
+// 6. 3-Photo Portrait Loop
 const portraitSlides = document.querySelectorAll(".portrait-slide");
 const portraitDots = document.querySelectorAll(".p-dot");
+const portraitNum = document.getElementById("portraitNum");
 let currentPortrait = 0;
 
 if (portraitSlides.length > 0) {
@@ -52,10 +103,11 @@ if (portraitSlides.length > 0) {
 
     portraitSlides[currentPortrait].classList.add("active");
     portraitDots[currentPortrait].classList.add("active");
+    if (portraitNum) portraitNum.textContent = currentPortrait + 1;
   }, 3500);
 }
 
-// Restrained looping shape rotations
+// 7. Looping Geometric Shape Rotations (Foreground + Background)
 const spinItems = Array.from(document.querySelectorAll("[data-spin]")).map((el) => ({
   el,
   speed: parseFloat(el.getAttribute("data-spin")) || 0.3,
@@ -72,26 +124,75 @@ function animateShapes() {
 
 requestAnimationFrame(animateShapes);
 
-// Project image carousels with left/right arrows
-document.querySelectorAll("[data-carousel]").forEach((carousel) => {
-  const slides = carousel.querySelectorAll(".carousel-slide");
-  const prevBtn = carousel.querySelector(".prev");
-  const nextBtn = carousel.querySelector(".next");
-  const counter = carousel.querySelector(".carousel-count");
+// 8. Interactive Museum Gallery Carousels (Auto-Loop + Progress Bar + Captions)
+document.querySelectorAll("[data-carousel]").forEach((gallery) => {
+  const slides = gallery.querySelectorAll(".carousel-slide");
+  const prevBtn = gallery.querySelector(".prev");
+  const nextBtn = gallery.querySelector(".next");
+  const counter = gallery.querySelector(".carousel-count");
+  const timerFill = gallery.querySelector(".gallery-timer-fill");
+  const captionText = gallery.querySelector(".gallery-caption-text");
+  const intervalMs = parseInt(gallery.getAttribute("data-interval"), 10) || 3600;
+
+  let captions = [];
+  if (gallery.dataset.captions) {
+    try {
+      captions = JSON.parse(gallery.dataset.captions);
+    } catch {
+      captions = [];
+    }
+  }
+
   let index = 0;
+  let elapsed = 0;
+  let paused = false;
+  let lastTick = performance.now();
 
   function showSlide(nextIdx) {
     slides[index].classList.remove("active");
     index = (nextIdx + slides.length) % slides.length;
     slides[index].classList.add("active");
-    counter.textContent = `${index + 1} / ${slides.length}`;
+    if (counter) counter.textContent = `0${index + 1} / 0${slides.length}`;
+    if (captionText && captions[index]) {
+      captionText.textContent = captions[index];
+    }
+    elapsed = 0;
+    if (timerFill) timerFill.style.width = "0%";
   }
 
   prevBtn.addEventListener("click", () => showSlide(index - 1));
   nextBtn.addEventListener("click", () => showSlide(index + 1));
+
+  gallery.addEventListener("mouseenter", () => {
+    paused = true;
+  });
+
+  gallery.addEventListener("mouseleave", () => {
+    paused = false;
+    lastTick = performance.now();
+  });
+
+  function tickGallery(now) {
+    const dt = now - lastTick;
+    lastTick = now;
+
+    if (!paused && slides.length > 1) {
+      elapsed += dt;
+      const pct = Math.min(100, (elapsed / intervalMs) * 100);
+      if (timerFill) timerFill.style.width = `${pct}%`;
+
+      if (elapsed >= intervalMs) {
+        showSlide(index + 1);
+      }
+    }
+
+    requestAnimationFrame(tickGallery);
+  }
+
+  requestAnimationFrame(tickGallery);
 });
 
-// Resume modal pop-up
+// 9. Resume Pop-Up Modal
 const resumeModal = document.getElementById("resumeModal");
 const openResumeBtn = document.getElementById("openResumeBtn");
 const navResumeBtn = document.getElementById("navResumeBtn");
@@ -113,9 +214,7 @@ function closeModal() {
   document.body.style.overflow = "";
 }
 
-if (openResumeBtn) {
-  openResumeBtn.addEventListener("click", openModal);
-}
+if (openResumeBtn) openResumeBtn.addEventListener("click", openModal);
 
 if (navResumeBtn) {
   navResumeBtn.addEventListener("click", () => {
@@ -124,9 +223,7 @@ if (navResumeBtn) {
   });
 }
 
-if (closeResumeBtn) {
-  closeResumeBtn.addEventListener("click", closeModal);
-}
+if (closeResumeBtn) closeResumeBtn.addEventListener("click", closeModal);
 
 if (resumeModal) {
   resumeModal.addEventListener("click", (e) => {
@@ -140,7 +237,7 @@ if (resumeModal) {
   });
 }
 
-// Formspree contact submission
+// 10. Formspree Contact Submission
 const contactForm = document.getElementById("contactForm");
 const formFeedback = document.getElementById("formFeedback");
 const submitBtn = document.getElementById("submitBtn");
@@ -180,7 +277,7 @@ if (contactForm) {
   });
 }
 
-// Mobile menu toggle
+// 11. Mobile Menu Toggle & Scroll-Spy
 menuBtn.addEventListener("click", () => {
   navLinks.classList.toggle("open");
 });
@@ -191,7 +288,6 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
   });
 });
 
-// Active nav link on scroll
 const sections = document.querySelectorAll("section[id]");
 const navItems = document.querySelectorAll(".nav-link");
 
