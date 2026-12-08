@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miguel Adrian Sajulga — Portfolio</title>
+  <title>Miguel Adrian Sajulga — Interactive Exhibition</title>
   <meta name="description" content="Portfolio of Miguel Adrian Sajulga (Miguel Sajulga), BS Computer Science student specializing in UI/UX Design, Frontend Development, and Software Quality Assurance." />
   <meta name="author" content="Miguel Adrian Sajulga" />
   <link rel="canonical" href="https://miguelsajulga.github.io/" />
@@ -27,24 +27,56 @@
     ]
   }
   </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="is-booting">
 
-  <!-- Navigation -->
+  <!-- Boot-Up Ball Drop & Expansion Overlay -->
+  <div class="boot-screen" id="bootScreen" aria-hidden="true">
+    <div class="boot-ball" id="bootBall"></div>
+    <span class="boot-caption">CURATING EXHIBITION...</span>
+  </div>
+
+  <!-- Background Looping Geometric Shapes -->
+  <div class="bg-shapes" aria-hidden="true">
+    <div class="bg-shape bg-sq-1" data-spin="0.14">
+      <span></span>
+    </div>
+    <div class="bg-shape bg-ring-1" data-spin="-0.18"></div>
+    <div class="bg-shape bg-orbit-1" data-spin="0.22">
+      <i></i>
+    </div>
+    <div class="bg-shape bg-sq-2" data-spin="-0.12">
+      <span></span>
+    </div>
+    <div class="bg-shape bg-ring-2" data-spin="0.16"></div>
+    <div class="bg-shape bg-orbit-2" data-spin="-0.2">
+      <i></i>
+    </div>
+  </div>
+
+  <!-- Interactive Ambient Spotlight -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- Fixed Museum Navigation -->
   <header class="nav" id="nav">
+    <div class="scroll-progress" id="scrollProgress"></div>
     <div class="container nav-inner">
-      <a href="#top" class="logo">Miguel Adrian Sajulga</a>
+      <a href="#top" class="logo">
+        <span class="logo-dot"></span>
+        <span>Miguel Adrian Sajulga</span>
+      </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#about" class="nav-link">About</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <button type="button" class="nav-link nav-reset" id="navResumeBtn">Resume</button>
-        <a href="#contact" class="nav-pill">Contact</a>
+        <a href="#about" class="nav-link">01. About</a>
+        <a href="#projects" class="nav-link">02. Gallery</a>
+        <a href="#skills" class="nav-link">03. Archive</a>
+        <button type="button" class="nav-link nav-reset" id="navResumeBtn">04. Resume</button>
+        <a href="#contact" class="nav-pill">Inquire</a>
       </nav>
 
       <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
@@ -54,31 +86,69 @@
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero: Exhibition Entrance -->
   <section id="top" class="hero">
     <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow">BS Computer Science &bull; OJT Candidate</p>
+      <div class="hero-copy reveal">
+        <div class="exhibit-badge">
+          <span class="pulse-dot"></span>
+          <span>EXHIBITION NO. 2026 &bull; OJT PORTFOLIO</span>
+        </div>
+
         <h1 class="hero-title">
           Miguel Adrian<br />
           <span class="violet-text">Sajulga</span>
         </h1>
+
         <p class="hero-subtitle">
-          Focused on <span id="loopRole" class="role-highlight">UI/UX Design</span><span class="caret">|</span>
+          Curating <span id="loopRole" class="role-highlight">UI/UX Design</span><span class="caret">|</span>
         </p>
+
         <p class="hero-desc">
-          Fourth-year Computer Science student building clear user interfaces, organizing structured datasets, and testing applications to deliver dependable everyday experiences.
+          Fourth-year Computer Science student at URS Morong. Exploring the intersection of clear interface architecture, structured data curation, and dependable software quality assurance.
         </p>
+
         <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
-          <button type="button" class="btn btn-secondary" id="openResumeBtn">View Resume</button>
-          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          <a href="#projects" class="btn btn-primary">Enter Gallery &darr;</a>
+          <button type="button" class="btn btn-secondary" id="openResumeBtn">Inspect Resume</button>
+          <a href="#contact" class="btn btn-ghost">Contact</a>
+        </div>
+
+        <!-- Circular Social Links in Hero -->
+        <div class="social-row" aria-label="Social links">
+          <span class="social-label">CHANNELS</span>
+          <div class="social-circles">
+            <a href="https://www.instagram.com/mglxsi/" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/mglsjlg" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </a>
+            <a href="https://github.com/MiguelSajulga" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/sajulga-miguel-adrian-a-263404452/" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- Overlapping Line Borders + 3-Photo Cutout PNG Frame -->
-      <div class="hero-media">
-        <div class="portrait-stack">
+      <!-- Museum Pedestal Portrait Frame -->
+      <div class="hero-media reveal">
+        <div class="pedestal-wrap">
           <div class="overlap-box-back" aria-hidden="true"></div>
           <div class="overlap-box-violet" aria-hidden="true"></div>
 
@@ -90,8 +160,7 @@
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
               <div class="fallback">
-                <span>PNG 01</span>
-                <small>assets/me-1.png</small>
+                <span>PORTRAIT 01</span>
               </div>
             </div>
 
@@ -102,8 +171,7 @@
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
               <div class="fallback">
-                <span>PNG 02</span>
-                <small>assets/me-2.png</small>
+                <span>PORTRAIT 02</span>
               </div>
             </div>
 
@@ -114,15 +182,17 @@
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
               />
               <div class="fallback">
-                <span>PNG 03</span>
-                <small>assets/me-3.png</small>
+                <span>PORTRAIT 03</span>
               </div>
             </div>
 
-            <div class="portrait-dots" aria-hidden="true">
-              <span class="p-dot active"></span>
-              <span class="p-dot"></span>
-              <span class="p-dot"></span>
+            <div class="portrait-hud">
+              <span class="hud-label">SUBJECT // 0<span id="portraitNum">1</span></span>
+              <div class="portrait-dots" aria-hidden="true">
+                <span class="p-dot active"></span>
+                <span class="p-dot"></span>
+                <span class="p-dot"></span>
+              </div>
             </div>
           </div>
         </div>
@@ -130,18 +200,18 @@
     </div>
   </section>
 
-  <!-- About -->
+  <!-- 01. About Section -->
   <section id="about" class="section">
     <div class="container">
-      <div class="section-head-row">
+      <div class="section-head-row reveal">
         <div class="section-head">
-          <p class="eyebrow">About</p>
+          <p class="eyebrow">01 // Curator Note</p>
           <h2 class="section-title">Clear execution from layout to testing.</h2>
         </div>
 
         <div class="loop-shape-box" aria-hidden="true">
           <span class="shape-line-h"></span>
-          <div class="loop-square" data-spin="0.28">
+          <div class="loop-square" data-spin="0.3">
             <span class="loop-inner-square"></span>
           </div>
           <span class="shape-line-h"></span>
@@ -149,99 +219,99 @@
       </div>
 
       <div class="about-grid">
-        <div class="about-text">
+        <div class="about-text reveal">
           <p>
-            I am a fourth-year Computer Science student at the University of Rizal System &mdash; Morong, preparing for an On-the-Job Training (OJT) internship in UI/UX design, frontend development, or quality assurance.
+            I am a fourth-year Computer Science student at the <strong>University of Rizal System &mdash; Morong</strong>, preparing for an On-the-Job Training (OJT) internship in UI/UX design, frontend development, or quality assurance.
           </p>
           <p>
-            I enjoy turning practical workflows into clean, accessible screens, preparing well-structured data, and verifying features carefully so teams can ship with confidence.
+            Like a well-organized gallery space, good software removes friction. I focus on translating complex workflows into clean screens, preparing structured datasets, and verifying features thoroughly so teams can ship with confidence.
           </p>
         </div>
 
-        <div class="summary-card">
+        <div class="summary-card reveal">
           <div class="summary-item">
-            <span class="summary-label">Program</span>
+            <span class="summary-label">DEGREE PROGRAM</span>
             <span class="summary-value">BS in Computer Science (4th Year)</span>
           </div>
           <div class="summary-item">
-            <span class="summary-label">Primary Strengths</span>
+            <span class="summary-label">DISCIPLINES</span>
             <span class="summary-value">UI/UX Design, Frontend &amp; QA</span>
           </div>
           <div class="summary-item">
-            <span class="summary-label">Location</span>
+            <span class="summary-label">BASE LOCATION</span>
             <span class="summary-value">Rizal, Philippines</span>
           </div>
           <div class="summary-item">
-            <span class="summary-label">Status</span>
-            <span class="summary-value violet-text">Available for OJT</span>
+            <span class="summary-label">EXHIBITION STATUS</span>
+            <span class="summary-value violet-text">Open for OJT Internship</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projects -->
+  <!-- 02. Interactive Museum Gallery (Projects) -->
   <section id="projects" class="section">
     <div class="container">
-      <div class="section-head-row">
+      <div class="section-head-row reveal">
         <div class="section-head">
-          <p class="eyebrow">Projects</p>
-          <h2 class="section-title">Selected academic and team work.</h2>
+          <p class="eyebrow">02 // Interactive Gallery</p>
+          <h2 class="section-title">Selected academic and team exhibits.</h2>
         </div>
 
-        <div class="loop-shape-box" aria-hidden="true">
-          <span class="shape-line-h"></span>
-          <div class="loop-orbit" data-spin="-0.32">
+        <div class="gallery-controls-hint">
+          <span class="loop-orbit" data-spin="-0.35" aria-hidden="true">
             <span class="orbit-node"></span>
-          </div>
-          <span class="shape-line-h"></span>
+          </span>
+          <span>Auto-looping gallery &bull; Hover to pause</span>
         </div>
       </div>
 
       <div class="projects-list">
 
-        <!-- Handang Komunidad -->
-        <article class="project-row">
-          <div class="carousel" data-carousel>
-            <div class="carousel-slide active">
-              <img
-                src="assets/handang-1.jpg"
-                alt="Handang Komunidad Preview 1"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="fallback">
-                <span>Handang Komunidad &bull; 01</span>
-                <small>assets/handang-1.jpg</small>
-              </div>
+        <!-- Exhibit 01: Handang Komunidad -->
+        <article class="project-row reveal">
+          <div class="gallery-stage" data-carousel data-interval="3600">
+            <div class="gallery-topbar">
+              <span class="plaque-id">EXHIBIT 01</span>
+              <span class="carousel-count">01 / 03</span>
             </div>
 
-            <div class="carousel-slide">
-              <img
-                src="assets/handang-2.jpg"
-                alt="Handang Komunidad Preview 2"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="fallback">
-                <span>Handang Komunidad &bull; 02</span>
-                <small>assets/handang-2.jpg</small>
+            <div class="gallery-viewport">
+              <div class="carousel-slide active">
+                <img
+                  src="assets/handang-1.jpg"
+                  alt="Handang Komunidad Preview 1"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="fallback"><span>Handang Komunidad &bull; 01</span></div>
               </div>
+
+              <div class="carousel-slide">
+                <img
+                  src="assets/handang-2.jpg"
+                  alt="Handang Komunidad Preview 2"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="fallback"><span>Handang Komunidad &bull; 02</span></div>
+              </div>
+
+              <div class="carousel-slide">
+                <img
+                  src="assets/handang-3.jpg"
+                  alt="Handang Komunidad Preview 3"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="fallback"><span>Handang Komunidad &bull; 03</span></div>
+              </div>
+
+              <button type="button" class="carousel-arrow prev" aria-label="Previous exhibit slide">&#8249;</button>
+              <button type="button" class="carousel-arrow next" aria-label="Next exhibit slide">&#8250;</button>
             </div>
 
-            <div class="carousel-slide">
-              <img
-                src="assets/handang-3.jpg"
-                alt="Handang Komunidad Preview 3"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="fallback">
-                <span>Handang Komunidad &bull; 03</span>
-                <small>assets/handang-3.jpg</small>
-              </div>
+            <div class="gallery-timer">
+              <span class="gallery-timer-fill"></span>
             </div>
-
-            <button type="button" class="carousel-arrow prev" aria-label="Previous project image">&#8249;</button>
-            <button type="button" class="carousel-arrow next" aria-label="Next project image">&#8250;</button>
-            <span class="carousel-count">1 / 3</span>
           </div>
 
           <div class="project-info">
@@ -259,62 +329,73 @@
               <span>Leaflet</span>
             </div>
             <div class="project-cta">
-              <a href="https://github.com/MiguelSajulga/HandangKomunidad" target="_blank" rel="noopener" class="inline-link">
-                View on GitHub <span class="arrow">&rarr;</span>
+              <a href="https://github.com/MiguelSajulga/handang-komunidad" target="_blank" rel="noopener" class="inline-link">
+                View Repository <span class="arrow">&rarr;</span>
               </a>
             </div>
           </div>
         </article>
 
-        <!-- SIKLAB-KUMPAS -->
-        <article class="project-row">
-          <div class="carousel" data-carousel>
-            <div class="carousel-slide active">
-              <img
-                src="assets/siklab-1.jpg"
-                alt="SIKLAB-KUMPAS Preview 1"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="fallback">
-                <span>SIKLAB-KUMPAS &bull; 01</span>
-                <small>assets/siklab-1.jpg</small>
-              </div>
+        <!-- Exhibit 02: SIKLAB-KUMPAS (Portrait-Safe Gallery Frame + Clean Caption) -->
+        <article class="project-row reveal">
+          <div
+            class="gallery-stage portrait-friendly"
+            data-carousel
+            data-interval="3600"
+            data-captions='["Inclusive Communicator Interface","Real-Time Sign Translation","Translation Hub & ASL Avatar"]'
+          >
+            <div class="gallery-topbar">
+              <span class="plaque-id">EXHIBIT 02</span>
+              <span class="carousel-count">01 / 03</span>
             </div>
 
-            <div class="carousel-slide">
-              <img
-                src="assets/siklab-2.jpg"
-                alt="SIKLAB-KUMPAS Preview 2"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="fallback">
-                <span>SIKLAB-KUMPAS &bull; 02</span>
-                <small>assets/siklab-2.jpg</small>
+            <div class="gallery-viewport">
+              <div class="carousel-slide active">
+                <img
+                  src="assets/siklab-1.jpg"
+                  alt="SIKLAB-KUMPAS Preview 1"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="fallback"><span>SIKLAB-KUMPAS &bull; 01</span></div>
               </div>
+
+              <div class="carousel-slide">
+                <img
+                  src="assets/siklab-2.jpg"
+                  alt="SIKLAB-KUMPAS Preview 2"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="fallback"><span>SIKLAB-KUMPAS &bull; 02</span></div>
+              </div>
+
+              <div class="carousel-slide">
+                <img
+                  src="assets/siklab-3.jpg"
+                  alt="SIKLAB-KUMPAS Preview 3"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="fallback"><span>SIKLAB-KUMPAS &bull; 03</span></div>
+              </div>
+
+              <button type="button" class="carousel-arrow prev" aria-label="Previous exhibit slide">&#8249;</button>
+              <button type="button" class="carousel-arrow next" aria-label="Next exhibit slide">&#8250;</button>
             </div>
 
-            <div class="carousel-slide">
-              <img
-                src="assets/siklab-3.jpg"
-                alt="SIKLAB-KUMPAS Preview 3"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="fallback">
-                <span>SIKLAB-KUMPAS &bull; 03</span>
-                <small>assets/siklab-3.jpg</small>
-              </div>
+            <div class="gallery-caption-bar">
+              <span class="caption-dot"></span>
+              <span class="gallery-caption-text">Inclusive Communicator Interface</span>
             </div>
 
-            <button type="button" class="carousel-arrow prev" aria-label="Previous project image">&#8249;</button>
-            <button type="button" class="carousel-arrow next" aria-label="Next project image">&#8250;</button>
-            <span class="carousel-count">1 / 3</span>
+            <div class="gallery-timer">
+              <span class="gallery-timer-fill"></span>
+            </div>
           </div>
 
           <div class="project-info">
             <p class="project-tag">Undergraduate Thesis &bull; UI Design, Data &amp; Documentation</p>
             <h3 class="project-name">SIKLAB-KUMPAS</h3>
             <p class="project-summary">
-              Bi-directional Filipino Sign Language translation framework developed as our BSCS thesis. Contributed to interface design, dataset preparation and curation, usability testing, and technical manuscript documentation.
+              Bi-directional Filipino Sign Language translation framework developed as our BSCS thesis. Contributed to mobile interface design, dataset preparation and curation, usability testing, and technical manuscript documentation.
             </p>
             <div class="chips">
               <span>UI Design</span>
@@ -324,7 +405,7 @@
               <span>Documentation</span>
             </div>
             <div class="project-cta">
-              <span class="muted-note">Defended Capstone Thesis</span>
+              <span class="muted-note">Defended Capstone Thesis &bull; 2026</span>
             </div>
           </div>
         </article>
@@ -333,35 +414,38 @@
     </div>
   </section>
 
-  <!-- Skills & Exposure -->
+  <!-- 03. Skills & Exposure -->
   <section id="skills" class="section">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Skills &amp; Exposure</p>
+      <div class="section-head reveal">
+        <p class="eyebrow">03 // Technical Archive</p>
         <h2 class="section-title">Tools I work with daily, and areas I'm <span style="color: #a78bfa;">expanding.</span></h2><br>
       </div>
 
       <div class="skills-grid">
-        <div class="skill-card">
+        <div class="skill-card reveal">
+          <span class="card-index">A // 01</span>
           <h3>Web &amp; Programming</h3>
           <p>HTML, CSS, JavaScript, PHP, C#, Java, C++</p>
         </div>
 
-        <div class="skill-card">
+        <div class="skill-card reveal">
+          <span class="card-index">A // 02</span>
           <h3>Design &amp; Media</h3>
           <p>Figma, Adobe Photoshop, CapCut, UI Layout &amp; Wireframing</p>
         </div>
 
-        <div class="skill-card">
+        <div class="skill-card reveal">
+          <span class="card-index">A // 03</span>
           <h3>Database &amp; Workspace</h3>
           <p>MySQL, MySQL Workbench, XAMPP, Jupyter Notebook, VS Code, GitHub</p>
         </div>
       </div>
 
-      <div class="exposure-card">
+      <div class="exposure-card reveal">
         <div class="exposure-left">
           <div class="loop-emblem" aria-hidden="true">
-            <span class="emblem-ring" data-spin="0.35"></span>
+            <span class="emblem-ring" data-spin="0.4"></span>
             <span class="emblem-core"></span>
           </div>
           <div class="exposure-header">
@@ -380,34 +464,63 @@
     </div>
   </section>
 
-  <!-- Contact -->
+  <!-- 04. Contact -->
   <section id="contact" class="section">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Contact</p>
+      <div class="section-head reveal">
+        <p class="eyebrow">04 // Guestbook &amp; Inquiry</p>
         <h2 class="section-title">Let’s connect about OJT <span style="color: #a78bfa;">opportunities.</span></h2><br>
       </div>
 
       <div class="contact-grid">
-        <div class="contact-card">
+        <div class="contact-card reveal">
           <p class="contact-copy">
-            Send a message directly using the form or reach out through my email and GitHub profile.
+            Send a message directly using the form or reach out through my email, social links, and GitHub profile.
           </p>
           <div class="contact-meta">
             <div>
-              <span class="summary-label">Email</span>
+              <span class="summary-label">EMAIL</span>
               <a href="mailto:miguelsajulga@gmail.com" class="contact-link">miguelsajulga@gmail.com</a>
             </div>
             <div>
-              <span class="summary-label">GitHub</span>
+              <span class="summary-label">GITHUB</span>
               <a href="https://github.com/MiguelSajulga" target="_blank" rel="noopener" class="contact-link">github.com/MiguelSajulga</a>
+            </div>
+            <div>
+              <span class="summary-label">SOCIAL PROFILES</span>
+              <div class="social-circles contact-socials" aria-label="Contact social links">
+                <a href="https://www.instagram.com/mglxsi/" target="_blank" rel="noopener" class="social-circle" aria-label="Instagram">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a href="https://www.facebook.com/mglsjlg" target="_blank" rel="noopener" class="social-circle" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                </a>
+                <a href="https://github.com/MiguelSajulga" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/sajulga-miguel-adrian-a-263404452/" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
         <!-- Replace YOUR_FORM_ID with your Formspree endpoint -->
         <form
-          class="inquiry-form"
+          class="inquiry-form reveal"
           id="contactForm"
           action="https://formspree.io/f/myejzdzy"
           method="POST"
@@ -442,22 +555,20 @@
     </div>
   </section>
 
-  <!-- Resume Pop-up Modal -->
+  <!-- Clean Document-Sheet Resume Pop-up Modal -->
   <div class="modal-backdrop" id="resumeModal" aria-hidden="true">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle">
       <div class="modal-header">
-        <div>
-          <span class="modal-kicker">CURRICULUM VITAE</span>
-          <h3 id="resumeModalTitle" class="modal-title">Miguel Adrian Sajulga</h3>
-        </div>
+        <h3 id="resumeModalTitle" class="modal-title">Resume</h3>
 
         <div class="modal-actions">
           <a
             href="assets/Miguel-Adrian-Sajulga-Resume.pdf"
             download="Miguel-Adrian-Sajulga-Resume.pdf"
-            class="btn btn-primary btn-sm"
+            class="btn-download-sheet"
           >
-            Download PDF
+            <span>DOWNLOAD</span>
+            <span aria-hidden="true">&darr;</span>
           </a>
           <button type="button" class="modal-close" id="closeResumeBtn" aria-label="Close resume preview">
             &times;
@@ -466,15 +577,18 @@
       </div>
 
       <div class="modal-body">
-        <iframe
-          src="assets/Miguel-Adrian-Sajulga-Resume.pdf#view=FitH"
-          title="Miguel Adrian Sajulga Resume"
-          class="resume-frame"
-        ></iframe>
+        <div class="paper-sheet-wrap">
+          <iframe
+            src="assets/Miguel-Adrian-Sajulga-Resume.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH"
+            title="Miguel Adrian Sajulga Resume"
+            class="resume-frame"
+          ></iframe>
+        </div>
+
         <div class="modal-mobile-note">
-          <span>Viewing on mobile?</span>
+          <span>Viewing on a phone?</span>
           <a href="assets/Miguel-Adrian-Sajulga-Resume.pdf" target="_blank" rel="noopener" class="inline-link">
-            Open PDF in browser &rarr;
+            Open Fullscreen PDF &rarr;
           </a>
         </div>
       </div>
@@ -484,8 +598,8 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Miguel Adrian Sajulga</span>
-      <span>Built with HTML, CSS &amp; JavaScript</span>
+      <span>All Rights &bull; 2026</span>
+      <span>HTML &bull; CSS &bull; JavaScript</span>
     </div>
   </footer>
 
