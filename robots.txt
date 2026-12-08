@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://miguelsajulga.github.io/sitemap.xml
